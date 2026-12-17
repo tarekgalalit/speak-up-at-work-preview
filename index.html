@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Speak Up at Work: preview</title>
+<meta name="claude:search" content="A draft website for Speak Up at Work, short online English courses for workers in hospitality, with an Italian and English switch. It lists the courses, how the video, group and private lessons work with prices, and a section for companies. Dark purple header with coral serif headings, like a small language school site.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.su{--night:#1A1233;--coral:#EF6D6B;--soft:#F59B99;--violet:#503C96;--ink:#1A1320;--muted:#5B5466;--rule:#E6E3EA;
+  font-family:Inter,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:#FFFFFF;width:100%;font-size:16px}
+.su *{box-sizing:border-box}
+.su a{color:inherit}
+.su a:focus-visible{outline:3px solid #8E7BE0;outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:300}
+.h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:300;color:var(--violet);font-size:clamp(32px,3.4vw,44px);line-height:1.12}
+.btn{display:inline-block;text-decoration:none;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:15px 26px;line-height:1}
+.btn.coral{background:var(--coral);color:#1A1233}
+.btn.coral:hover{background:var(--soft)}
+.btn.line{border:1px solid #FFFFFF66;color:#FCFBFA}
+.btn.line:hover{border-color:#FCFBFA}
+
+/* language switch */
+.lang-radio{position:absolute;opacity:0;pointer-events:none}
+#lang-it:checked ~ .su [lang="en"]{display:none}
+#lang-en:checked ~ .su [lang="it"]{display:none}
+.lang{display:inline-flex;font-size:13px;font-weight:600;letter-spacing:.06em}
+.lang label{cursor:pointer;padding:12px 6px;color:#9C94B4}
+#lang-it:checked ~ .su label[for="lang-it"],#lang-en:checked ~ .su label[for="lang-en"]{color:#FCFBFA}
+
+/* hero: night sky, as on artsservices.co */
+.hero{position:relative;background:var(--night);color:#FCFBFA;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1px 1px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 34% 68%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 48%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 84%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 64% 82%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 74%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 46% 38%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 56%,#fff 50%,transparent 51%);
+  background-size:520px 520px}
+.top{position:relative;display:flex;align-items:center;gap:22px;padding-top:22px;padding-bottom:22px}
+.brand{margin-right:auto;text-decoration:none;color:#FCFBFA;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:400}
+.top nav{display:flex;gap:26px;font-size:14px}
+.top nav a{text-decoration:none;color:#D9D3E8;padding:12px 0}
+.top nav a:hover{color:#FCFBFA}
+.hero-in{position:relative;padding-top:110px;padding-bottom:120px}
+.hero h1{margin:0;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(60px,9vw,128px);line-height:.95;letter-spacing:-.02em;color:var(--coral)}
+.hero p{margin:34px 0 0;max-width:560px;font-size:19px;line-height:1.6;color:#E3DEEE}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+
+/* intro */
+.intro{padding-top:100px}
+.intro .h2{max-width:820px}
+
+/* courses: the ARTS "Scuola / Lavoro / Nuovi inizi" pattern */
+.paths{padding-top:90px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.lead{margin:0;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(26px,2.4vw,32px);line-height:1.3;position:sticky;top:40px}
+.lead small{display:block;margin-top:18px;font-family:Inter,sans-serif;font-style:normal;font-size:15px;line-height:1.6;color:var(--muted)}
+.course{display:block;text-decoration:none;padding:6px 0 30px;margin-bottom:26px;border-bottom:1px solid var(--rule)}
+.course:last-child{border-bottom:0}
+.course.soon h3{color:#8C8597}
+.course.soon .more{color:#5B5466}
+.course.soon:hover h3{color:#8C8597}
+.tag-live{display:inline-block;margin-left:10px;font-size:13px;font-weight:600;color:#C2423F;vertical-align:middle}
+.course h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(36px,3.6vw,50px);line-height:1.05;color:var(--violet);transition:color .15s}
+.course:hover h3{color:#C2423F}
+.course .for{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.course p{margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--ink);max-width:520px}
+.course .more{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#C2423F}
+
+/* how it works: dark band with coral dashes, as on the ARTS site */
+.band{background:var(--night);color:#FCFBFA;margin-top:100px}
+.band-in{padding-top:96px;padding-bottom:96px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}
+.band h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(30px,3vw,40px);line-height:1.15;color:var(--coral)}
+.band .txt{margin:20px 0 0;font-size:16px;line-height:1.65;color:#D9D3E8;max-width:460px}
+.dash{list-style:none;margin:0;padding:0}
+.dash li{position:relative;padding:0 0 26px 34px}
+.dash li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:1px;background:var(--coral)}
+.dash b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:24px;color:#FCFBFA}
+.dash span{display:block;margin-top:4px;font-size:15px;line-height:1.55;color:#CFC8E0}
+.dash em{display:block;margin-top:6px;font-style:normal;color:var(--soft);font-size:15px}
+.dash em span{display:inline;margin:0;color:inherit;font-size:inherit}
+
+/* teacher */
+.teacher{padding-top:100px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:center}
+.teacher img{width:300px;height:340px;object-fit:cover;object-position:50% 25%;display:block}
+.teacher .h2{margin-bottom:18px}
+.teacher p{margin:0 0 14px;font-size:16px;line-height:1.65;max-width:560px}
+.teacher .q{margin-top:26px;padding-left:20px;border-left:2px solid var(--coral);font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:300;font-size:22px;line-height:1.4;color:var(--ink)}
+.teacher .q small{display:block;margin-top:8px;font-family:Inter,sans-serif;font-style:normal;font-size:13px;color:var(--muted)}
+
+/* welfare: same boxed strip as the ARTS site */
+.welfare{padding-top:100px}
+.portals{margin-top:34px;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--rule)}
+.portals div{height:96px;display:flex;align-items:center;justify-content:center;text-align:center;border-left:1px solid var(--rule);font-size:13px;color:#8C8597;padding:0 12px}
+.portals div:first-child{border-left:0}
+.portals b{display:block;font-size:16px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.fine{margin:14px 0 0;font-size:13px;color:var(--muted)}
+
+/* companies + level check */
+.duo{padding-top:100px;padding-bottom:110px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.duo p{margin:16px 0 26px;font-size:16px;line-height:1.65;color:var(--ink);max-width:470px}
+.duo .btn.coral{color:#1A1233}
+.duo .btn.out{border:1px solid var(--violet);color:var(--violet)}
+.duo .btn.out:hover{background:var(--violet);color:#FFFFFF}
+
+.co-prices{list-style:none;margin:0 0 10px;padding:0;max-width:470px;border-top:1px solid var(--rule)}
+.co-prices li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.co-prices b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:19px;color:var(--violet);white-space:nowrap}
+footer.f{background:var(--night);color:#CFC8E0;font-size:14px}
+footer.f .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:44px;padding-bottom:44px}
+footer.f b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px;color:#FCFBFA}
+footer.f a{color:var(--soft)}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .paths,.band-in,.duo{grid-template-columns:1fr;gap:40px}
+  .lead{position:static}
+  .teacher{grid-template-columns:1fr;gap:28px}
+  .teacher img{width:220px;height:250px}
+  .portals{grid-template-columns:repeat(2,1fr)}
+  .portals div{border-left:0;border-top:1px solid var(--rule)}
+  .hero-in{padding-top:56px;padding-bottom:80px}
+}
+@media (prefers-reduced-motion:reduce){.course h3{transition:none}}
+</style>
+
+</head>
+<body>
+
+
+<!-- Language: set "checked" on lang-it for launch. English is on now for review. -->
+<input type="radio" name="lang" id="lang-it" class="lang-radio">
+<input type="radio" name="lang" id="lang-en" class="lang-radio" checked>
+
+<div class="su">
+
+<header class="hero">
+  <div class="wrap top">
+    <a class="brand" href="index.html">Arts Services</a>
+    <nav aria-label="Main">
+      <a href="#paths"><span lang="it">Corsi</span><span lang="en">Courses</span></a>
+      <a href="#how"><span lang="it">Come funziona</span><span lang="en">How it works</span></a>
+      <a href="#companies"><span lang="it">Aziende</span><span lang="en">Companies</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Lingua / Language"><label for="lang-it">IT</label><label for="lang-en">EN</label></div>
+  </div>
+  <div class="wrap hero-in">
+    <h1>Speak up<br>at work.</h1>
+    <p><span lang="it">Corsi brevi di inglese e di cultura per chi lavora con il mondo. Inizi dal telefono, poi ti eserciti dal vivo con un insegnante.</span><span lang="en">Short English and culture courses for people who work with the world. Start on your phone, then practise live with a teacher.</span></p>
+    <div class="ctas">
+      <a class="btn coral" href="#paths"><span lang="it">Scegli il corso</span><span lang="en">Choose a course</span></a>
+      <a class="btn line" href="#level-check"><span lang="it">Test di livello</span><span lang="en">Level check</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="wrap intro">
+  <h2 class="h2"><span lang="it">Insegniamo l'inglese che usi davvero: con i passeggeri, al tavolo, alla reception e con i partner esteri.</span><span lang="en">We teach the English you actually use: with passengers, at the table, at the front desk and with partners abroad.</span></h2>
+</section>
+
+<section id="paths" class="wrap paths">
+  <p class="lead"><span lang="it">Ogni corso parte da un lavoro vero, non da un libro.</span><span lang="en">Every course starts from a real job, not a textbook.</span>
+    <small><span lang="it">Scegli il tuo e vedi cosa impari, quanto dura e quanto costa.</span><span lang="en">Pick yours to see what you learn, how long it takes and what it costs.</span></small></p>
+  <div>
+    <a class="course" href="english-for-the-ride.html">
+      <h3><span lang="it">Inglese per la corsa</span><span lang="en">English for the ride</span></h3>
+      <span class="for" style="color:#C2423F;font-weight:600"><span lang="it">Disponibile ora</span><span lang="en">Available now</span></span>
+      <span class="for"><span lang="it">per tassisti e autisti NCC</span><span lang="en">for taxi and NCC drivers</span></span>
+      <p><span lang="it">Accogliere i passeggeri, confermare l'indirizzo, tariffe e ricevute, consigli sulla città.</span><span lang="en">Welcoming passengers, checking the address, fares and receipts, city tips.</span></p>
+      <span class="more"><span lang="it">Vedi il corso</span><span lang="en">See the course</span></span>
+    </a>
+    <div class="course soon">
+      <h3><span lang="it">Inglese al tavolo</span><span lang="en">English at the table</span></h3>
+      <span class="for"><span lang="it">per ristoranti e bar</span><span lang="en">for restaurants and bars</span></span>
+      <p><span lang="it">Accoglienza, menù e allergeni, ordinazioni, il conto e i reclami.</span><span lang="en">The welcome, the menu and allergens, orders, the bill and complaints.</span></p>
+      <span class="more"><span lang="it">Prossimamente</span><span lang="en">Coming soon</span></span>
+    </div>
+    <div class="course soon">
+      <h3><span lang="it">Inglese alla reception</span><span lang="en">English at the front desk</span></h3>
+      <span class="for"><span lang="it">per hotel</span><span lang="en">for hotels</span></span>
+      <p><span lang="it">Check-in e check-out, richieste e problemi in camera, indicazioni.</span><span lang="en">Check-in and check-out, requests and room problems, directions.</span></p>
+      <span class="more"><span lang="it">Prossimamente</span><span lang="en">Coming soon</span></span>
+    </div>
+    <a class="course" href="#companies">
+      <h3><span lang="it">Formazione interculturale</span><span lang="en">Cultural Training</span></h3>
+      <span class="for"><span lang="it">soprattutto per grandi aziende con partner in USA e Regno Unito</span><span lang="en">mainly for larger companies with US and UK partners</span></span>
+      <p><span lang="it">Come lavorano americani e inglesi: riunioni, email, trattative, fiducia. Poi Business English.</span><span lang="en">How Americans and Britons work: meetings, emails, negotiation, trust. Then Business English.</span></p>
+      <span class="more"><span lang="it">Chiedi un preventivo</span><span lang="en">Ask for a quote</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap band-in">
+    <div>
+      <h2><span lang="it">Come funziona</span><span lang="en">How it works</span></h2>
+      <p class="txt"><span lang="it">Inizi da solo, con lezioni brevi sul telefono. Quando vuoi parlare con qualcuno, passi alle lezioni dal vivo.</span><span lang="en">You start on your own, with short lessons on your phone. When you want to talk to someone, you move on to live lessons.</span></p>
+    </div>
+    <ul class="dash">
+      <li><b><span lang="it">Video corso</span><span lang="en">Video course</span></b><span><span lang="it">Lezioni di 5-8 minuti. Dopo ognuna registri la tua voce.</span><span lang="en">5 to 8 minute lessons. After each one you record yourself.</span></span><em>€39 <span lang="it">IVA inclusa</span><span lang="en">incl. VAT</span></em></li>
+      <li><b><span lang="it">Lezione di gruppo dal vivo</span><span lang="en">Live group class</span></b><span><span lang="it">45 minuti online, da 3 a 6 persone che fanno il tuo stesso lavoro.</span><span lang="en">45 minutes online, 3 to 6 people who do your job.</span></span><em>€12 · <span lang="it">4 lezioni €44</span><span lang="en">4 classes €44</span></em></li>
+      <li><b><span lang="it">Lezione privata</span><span lang="en">Private lesson</span></b><span><span lang="it">25 minuti uno a uno, quando ti è comodo.</span><span lang="en">25 minutes one to one, when it suits you.</span></span><em>€22 · <span lang="it">4 lezioni €80</span><span lang="en">4 lessons €80</span></em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap teacher">
+  <img src="images/tarek-tall.jpg" alt="Tarek Galal">
+  <div>
+    <h2 class="h2"><span lang="it">Il tuo insegnante</span><span lang="en">Your teacher</span></h2>
+    <p><b>Tarek Galal.</b> <span lang="it">Certificato TEFL, con oltre 5 anni di insegnamento dell'inglese in Egitto, Vietnam e Italia.</span><span lang="en">TEFL certified, with 5+ years teaching English in Egypt, Vietnam and Italy.</span></p>
+    <p class="q"><span lang="it">«Ora spiego il menù ai turisti senza andare nel panico.»</span><span lang="en">"Now I explain the menu to tourists without panicking."</span><small><span lang="it">Citazione di esempio. [Nome, cameriera, Milano]</span><span lang="en">Example quote. [Name, waiter, Milan]</span></small></p>
+  </div>
+</section>
+
+<section class="wrap welfare">
+  <h2 class="h2" style="max-width:640px"><span lang="it">Il tuo welfare aziendale passa da uno di questi portali?</span><span lang="en">Does your company welfare go through one of these portals?</span></h2>
+  <div class="portals" aria-label="Welfare portals">
+    <div><span><b>Welfare Pellegrini</b>[logo]</span></div>
+    <div><span><b>Ticket Welfare Edenred</b>[logo]</span></div>
+    <div><span><b>Eni Polo Sociale</b>[logo]</span></div>
+    <div><span><b>Aon</b>[logo]</span></div>
+    <div><span><b>Amedea</b>[logo]</span></div>
+  </div>
+  <p class="fine"><span lang="it">Gli stessi portali di artsservices.co. Va confermato che coprano anche questi corsi.</span><span lang="en">The same portals as on artsservices.co. To confirm they also cover these courses.</span></p>
+</section>
+
+<section class="wrap duo">
+  <div id="companies">
+    <h2 class="h2"><span lang="it">Per le aziende</span><span lang="en">For companies</span></h2>
+    <p><span lang="it">Formazione interculturale, video corso per ogni dipendente, gruppi riservati al vostro staff e lezioni private per i manager. Un'unica fattura e un breve report sui progressi.</span><span lang="en">Cultural Training, video course access for every employee, groups for your staff only and private lessons for managers. One invoice and a short progress report.</span></p>
+    <ul class="co-prices">
+      <li><span lang="it">Formazione interculturale, mezza giornata</span><span lang="en">Cultural Training, half day</span><b><span lang="it">da €1.200</span><span lang="en">from €1,200</span></b></li>
+      <li><span lang="it">Lezione di gruppo riservata, fino a 6</span><span lang="en">Reserved group class, up to 6</span><b>€90</b></li>
+      <li><span lang="it">Video corso per dipendente</span><span lang="en">Video course per employee</span><b>€49</b></li>
+      <li><span lang="it">Business English, 10 lezioni per gruppo</span><span lang="en">Business English, 10 sessions per group</span><b>€900</b></li>
+    </ul>
+    <p class="fine" style="margin:0 0 22px"><span lang="it">Prezzi + IVA.</span><span lang="en">Prices + VAT.</span></p>
+    <a class="btn coral" href="#contact"><span lang="it">Chiedi un preventivo</span><span lang="en">Ask for a quote</span></a>
+  </div>
+  <div id="level-check">
+    <h2 class="h2"><span lang="it">Non sai da dove iniziare?</span><span lang="en">Not sure where to start?</span></h2>
+    <p><span lang="it">Il test di livello dura 5 minuti ed è gratuito. Ti dice quale corso fa per te.</span><span lang="en">The level check takes 5 minutes and is free. It tells you which course fits.</span></p>
+    <a class="btn out" href="#test"><span lang="it">Fai il test</span><span lang="en">Take the check</span></a>
+  </div>
+</section>
+
+<footer id="contact" class="f">
+  <div class="wrap">
+    <b>Arts Services</b>
+    <span>A Human Centric Company · <a href="mailto:info@artsservices.co">info@artsservices.co</a></span>
+  </div>
+</footer>
+
+</div>
+
+</body>
+</html>
