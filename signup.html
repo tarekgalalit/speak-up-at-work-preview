@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Create an account: Speak Up at Work (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<input type="radio" name="lang" id="lang-it" class="lang-radio">
+<input type="radio" name="lang" id="lang-en" class="lang-radio" checked>
+<div class="su">
+
+<p class="notice"><span lang="it">Anteprima: nessun account reale e nessun pagamento.</span><span lang="en">Preview: no real account is made and no payment is taken.</span></p>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Arts Services</a>
+    <nav aria-label="Main">
+      <a href="english-for-the-ride.html"><span lang="it">Il corso</span><span lang="en">The course</span></a>
+      <a href="login.html"><span lang="it">Accedi</span><span lang="en">Log in</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Lingua / Language"><label for="lang-it">IT</label><label for="lang-en">EN</label></div>
+  </div>
+</header>
+
+<main class="wrap auth">
+  <div class="intro">
+    <h1><span lang="it">Inglese per la corsa</span><span lang="en">English for the ride</span></h1>
+    <p><span lang="it">Video di benvenuto e 10 lezioni di circa 8 minuti, livello A2. Guardi sul telefono, a macchina ferma, e parli ad alta voce nelle pause.</span><span lang="en">A welcome video and 10 lessons of about 8 minutes, level A2. You watch on your phone, when parked, and speak out loud in the pauses.</span></p>
+    <p><span lang="it">Accesso per 6 mesi. Le lezioni dal vivo si aggiungono quando vuoi.</span><span lang="en">6 months of access. Add live lessons whenever you like.</span></p>
+    <p class="small"><span lang="it">Hai già un account? </span><span lang="en">Already have an account? </span><a class="link" href="login.html"><span lang="it">Accedi</span><span lang="en">Log in</span></a></p>
+  </div>
+
+  <div>
+    <!-- Step 1: account -->
+    <form class="panel" id="step1" novalidate data-next="suToPay">
+      <ol class="steps"><li aria-current="step"><span class="num">1</span><span lang="it">Account</span><span lang="en">Account</span></li><li><span class="num">2</span><span lang="it">Pagamento</span><span lang="en">Payment</span></li></ol>
+      <h2><span lang="it">Crea il tuo account</span><span lang="en">Create your account</span></h2>
+      <div class="field">
+        <label for="name"><span lang="it">Nome</span><span lang="en">First name</span></label>
+        <input id="name" type="text" autocomplete="given-name" required aria-describedby="name-err">
+        <p class="error" id="name-err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required aria-describedby="email-err">
+        <p class="error" id="email-err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="pw">Password</label>
+        <div class="pw">
+          <input id="pw" type="password" autocomplete="new-password" required data-min="8" aria-describedby="pw-err pw-hint">
+          <button type="button" data-toggle="pw" aria-controls="pw"><span lang="it">Mostra</span><span lang="en">Show</span></button>
+        </div>
+        <p class="error" id="pw-err" aria-live="polite"></p>
+        <p class="hint" id="pw-hint"><span lang="it">Almeno 8 caratteri.</span><span lang="en">At least 8 characters.</span></p>
+      </div>
+      <label class="check"><input type="checkbox" id="agree" required aria-describedby="agree-err"> <span><span lang="it">Accetto i </span><span lang="en">I accept the </span><a class="link" href="#terms"><span lang="it">termini</span><span lang="en">terms</span></a><span lang="it"> e ho letto la </span><span lang="en"> and have read the </span><a class="link" href="#privacy"><span lang="it">privacy policy</span><span lang="en">privacy policy</span></a>.</span></label>
+      <p class="error" id="agree-err" aria-live="polite" style="margin:-10px 0 14px;font-size:13px;color:#B3261E"></p>
+      <button class="btn primary block" type="submit"><span lang="it">Continua al pagamento</span><span lang="en">Continue to payment</span></button>
+    </form>
+
+    <!-- Step 2: what you buy + payment -->
+    <form class="panel" id="step2" hidden novalidate action="app.html?new=1">
+      <ol class="steps"><li><span class="num">1</span><span lang="it">Account</span><span lang="en">Account</span></li><li aria-current="step"><span class="num">2</span><span lang="it">Pagamento</span><span lang="en">Payment</span></li></ol>
+      <h2><span lang="it">Cosa acquisti</span><span lang="en">What you're buying</span></h2>
+      <fieldset class="choices" id="plans">
+        <legend class="sr"><span lang="it">Scegli</span><span lang="en">Choose</span></legend>
+        <label class="choice"><input type="radio" name="plan" value="video" data-price="39"><span class="what"><span lang="it">Video corso</span><span lang="en">Video course</span><small><span lang="it">Tutte le lezioni, 6 mesi</span><span lang="en">All lessons, 6 months</span></small></span><span class="price">€39</span></label>
+        <label class="choice"><input type="radio" name="plan" value="group" data-price="12"><span class="what"><span lang="it">1 lezione di gruppo dal vivo</span><span lang="en">1 live group class</span><small><span lang="it">45 min online, 3-6 autisti</span><span lang="en">45 min online, 3 to 6 drivers</span></small></span><span class="price">€12</span></label>
+        <label class="choice"><input type="radio" name="plan" value="group4" data-price="44"><span class="what"><span lang="it">4 lezioni di gruppo dal vivo</span><span lang="en">4 live group classes</span><small><span lang="it">Pacchetto</span><span lang="en">Pack</span></small></span><span class="price">€44</span></label>
+        <label class="choice"><input type="radio" name="plan" value="private" data-price="22"><span class="what"><span lang="it">1 lezione privata</span><span lang="en">1 private lesson</span><small><span lang="it">25 min, uno a uno</span><span lang="en">25 min, one to one</span></small></span><span class="price">€22</span></label>
+        <label class="choice"><input type="radio" name="plan" value="private4" data-price="80"><span class="what"><span lang="it">4 lezioni private</span><span lang="en">4 private lessons</span><small><span lang="it">Pacchetto</span><span lang="en">Pack</span></small></span><span class="price">€80</span></label>
+      </fieldset>
+      <fieldset class="choices">
+        <legend><span lang="it">Come paghi</span><span lang="en">How you pay</span></legend>
+        <label class="choice"><input type="radio" name="pay" checked><span class="what"><span lang="it">Carta</span><span lang="en">Card</span><small><span lang="it">Inserisci i dati nella pagina sicura del pagamento</span><span lang="en">You enter the details on the secure payment page</span></small></span></label>
+        <label class="choice"><input type="radio" name="pay"><span class="what">PayPal</span></label>
+      </fieldset>
+      <div class="total"><span><span lang="it">Totale, IVA inclusa</span><span lang="en">Total, VAT included</span></span><b id="total">€39</b></div>
+      <button class="btn primary block" type="submit" style="margin-top:14px" id="paybtn"></button>
+      <p class="small" style="margin:14px 0 0"><span lang="it">Paga la tua azienda o cooperativa? </span><span lang="en">Is your company or cooperative paying? </span><a class="link" href="index.html#companies"><span lang="it">Chiedi una fattura</span><span lang="en">Ask for an invoice</span></a></p>
+      <p class="small" style="margin:8px 0 0"><button type="button" class="link" id="back" style="background:none;border:0;padding:8px 0;font:inherit;font-weight:600;cursor:pointer"><span lang="it">Torna all'account</span><span lang="en">Back to account</span></button></p>
+    </form>
+  </div>
+</main>
+
+<footer class="f"><div class="wrap"><span>© 2026 Arts Services S.r.l.</span><a href="mailto:info@artsservices.co">info@artsservices.co</a></div></footer>
+</div>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+<script>
+(function () {
+  var plan = new URLSearchParams(location.search).get('plan') || 'video';
+  var radios = document.querySelectorAll('#plans input');
+  radios.forEach(function (r) { if (r.value === plan) r.checked = true; });
+  if (![].some.call(radios, function (r) { return r.checked; })) radios[0].checked = true;
+  function total() {
+    var p = document.querySelector('#plans input:checked').dataset.price;
+    document.getElementById('total').textContent = '€' + p;
+    document.getElementById('paybtn').innerHTML = '<span lang="it">Paga €' + p + '</span><span lang="en">Pay €' + p + '</span>';
+  }
+  radios.forEach(function (r) { r.addEventListener('change', total); });
+  total();
+  window.suToPay = function () {
+    try { localStorage.setItem('su-name', document.getElementById('name').value.trim()); } catch (e) {}
+    document.getElementById('step1').hidden = true;
+    var s2 = document.getElementById('step2'); s2.hidden = false;
+    s2.querySelector('h2').setAttribute('tabindex', '-1'); s2.querySelector('h2').focus();
+  };
+  document.getElementById('back').addEventListener('click', function () {
+    document.getElementById('step2').hidden = true;
+    document.getElementById('step1').hidden = false;
+    document.getElementById('name').focus();
+  });
+})();
+</script>
+<script src="assets/forms.js"></script>
+</body>
+</html>

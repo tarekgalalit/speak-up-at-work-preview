@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Log in: Speak Up at Work (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<input type="radio" name="lang" id="lang-it" class="lang-radio">
+<input type="radio" name="lang" id="lang-en" class="lang-radio" checked>
+<div class="su">
+
+<p class="notice"><span lang="it">Anteprima: nessun account reale. Qualsiasi email e password ti fanno entrare.</span><span lang="en">Preview: no real accounts. Any email and password will let you in.</span></p>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Arts Services</a>
+    <nav aria-label="Main">
+      <a href="index.html#paths"><span lang="it">Corsi</span><span lang="en">Courses</span></a>
+      <a href="index.html#companies"><span lang="it">Aziende</span><span lang="en">Companies</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Lingua / Language"><label for="lang-it">IT</label><label for="lang-en">EN</label></div>
+  </div>
+</header>
+
+<main class="wrap auth">
+  <div class="intro">
+    <h1><span lang="it">Bentornato.</span><span lang="en">Welcome back.</span></h1>
+    <p><span lang="it">Accedi per continuare le lezioni, prenotare una lezione dal vivo e rivedere le frasi.</span><span lang="en">Log in to carry on with your lessons, book a live class and go over your phrases.</span></p>
+  </div>
+
+  <form class="panel" id="login" novalidate action="app.html">
+    <h2><span lang="it">Accedi</span><span lang="en">Log in</span></h2>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+      <p class="error" id="email-err" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="pw"><span lang="it">Password</span><span lang="en">Password</span></label>
+      <div class="pw">
+        <input id="pw" name="password" type="password" autocomplete="current-password" required aria-describedby="pw-err">
+        <button type="button" data-toggle="pw" aria-controls="pw"><span lang="it">Mostra</span><span lang="en">Show</span></button>
+      </div>
+      <p class="error" id="pw-err" aria-live="polite"></p>
+    </div>
+    <div class="row-between" style="margin-bottom:20px">
+      <label class="check" style="margin:0"><input type="checkbox" checked> <span><span lang="it">Ricordami su questo telefono</span><span lang="en">Keep me logged in on this phone</span></span></label>
+      <a class="link" href="#reset" style="font-size:14px;padding:8px 0"><span lang="it">Password dimenticata?</span><span lang="en">Forgot password?</span></a>
+    </div>
+    <button class="btn primary block" type="submit"><span lang="it">Accedi</span><span lang="en">Log in</span></button>
+    <p class="small" style="margin:18px 0 0;text-align:center"><span lang="it">Non hai un account? </span><span lang="en">New here? </span><a class="link" href="signup.html"><span lang="it">Crea un account</span><span lang="en">Create an account</span></a></p>
+  </form>
+</main>
+
+<footer class="f"><div class="wrap"><span>© 2026 Arts Services S.r.l.</span><a href="mailto:info@artsservices.co">info@artsservices.co</a></div></footer>
+</div>
+<script src="assets/forms.js"></script>
+</body>
+</html>

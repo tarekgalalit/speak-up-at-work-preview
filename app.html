@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My course: Speak Up at Work (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<input type="radio" name="lang" id="lang-it" class="lang-radio">
+<input type="radio" name="lang" id="lang-en" class="lang-radio" checked>
+<div class="su">
+
+<p class="notice"><span lang="it">Anteprima con dati di esempio. I progressi restano solo in questo browser. </span><span lang="en">Preview with example data. Progress is kept in this browser only. </span><button type="button" id="reset" style="background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0;color:inherit"><span lang="it">Azzera i progressi</span><span lang="en">Reset progress</span></button></p>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Arts Services</a>
+    <nav aria-label="Account">
+      <a href="app.html" aria-current="page"><span lang="it">Il mio corso</span><span lang="en">My course</span></a>
+      <a href="#live"><span lang="it">Lezioni dal vivo</span><span lang="en">Live lessons</span></a>
+    </nav>
+    <span class="who"><span class="name"><span id="who"></span> · </span><a href="index.html"><span lang="it">Esci</span><span lang="en">Log out</span></a></span>
+    <div class="lang" role="group" aria-label="Lingua / Language"><label for="lang-it">IT</label><label for="lang-en">EN</label></div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="banner" id="paid" hidden>
+    <span><b><span lang="it">Pagamento ricevuto.</span><span lang="en">Payment received.</span></b> <span lang="it">Inizia dal video di benvenuto: dura un minuto.</span><span lang="en">Start with the welcome video: it takes one minute.</span></span>
+  </div>
+
+  <div class="hello">
+    <div>
+      <h1><span lang="it">Ciao </span><span lang="en">Hi </span><span class="nm"></span>.</h1>
+      <p id="sum"></p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <a class="resume" id="resume" href="#">
+        <span class="thumb" aria-hidden="true"></span>
+        <span>
+          <small id="r-label"></small>
+          <h2 id="r-title"></h2>
+          <span class="meter" aria-hidden="true"><i id="r-meter"></i></span>
+          <span class="go" id="r-go"></span>
+        </span>
+      </a>
+
+      <div class="listhead"><h2><span lang="it">Lezioni</span><span lang="en">Lessons</span></h2><span class="small" id="count"></span></div>
+      <ol class="lessons" id="lessons"></ol>
+    </div>
+
+    <aside class="side">
+      <section id="live">
+        <h2><span lang="it">Lezione di gruppo dal vivo</span><span lang="en">Live group class</span></h2>
+        <p><span lang="it">45 minuti online con 3-6 autisti e un insegnante. Usi le frasi con passeggeri che rispondono in modo diverso.</span><span lang="en">45 minutes online with 3 to 6 drivers and a teacher. You use the phrases with passengers who answer in different ways.</span></p>
+        <ul class="slots">
+          <li><span><span lang="it">Mar 12 gen, 15:00</span><span lang="en">Tue 12 Jan, 15:00</span><small><span lang="it">Lezioni 1-2 · 4 posti liberi</span><span lang="en">Lessons 1-2 · 4 places left</span></small></span><a href="signup.html?plan=group"><span lang="it">Prenota · €12</span><span lang="en">Book · €12</span></a></li>
+          <li><span><span lang="it">Gio 14 gen, 10:30</span><span lang="en">Thu 14 Jan, 10:30</span><small><span lang="it">Lezioni 1-2 · 2 posti liberi</span><span lang="en">Lessons 1-2 · 2 places left</span></small></span><a href="signup.html?plan=group"><span lang="it">Prenota · €12</span><span lang="en">Book · €12</span></a></li>
+          <li><span><span lang="it">Sab 16 gen, 09:00</span><span lang="en">Sat 16 Jan, 09:00</span><small><span lang="it">Lezioni 1-2 · 5 posti liberi</span><span lang="en">Lessons 1-2 · 5 places left</span></small></span><a href="signup.html?plan=group"><span lang="it">Prenota · €12</span><span lang="en">Book · €12</span></a></li>
+        </ul>
+        <p class="small" style="margin:0"><span lang="it">Orari di esempio. Pacchetto da 4: €44.</span><span lang="en">Example times. Pack of 4: €44.</span></p>
+      </section>
+      <section>
+        <h2><span lang="it">Lezione privata</span><span lang="en">Private lesson</span></h2>
+        <p><span lang="it">25 minuti uno a uno. Porta le tue registrazioni: l'insegnante corregge la pronuncia e lavora sulle tue situazioni.</span><span lang="en">25 minutes one to one. Bring your recordings: the teacher fixes your pronunciation and works on your own situations.</span></p>
+        <a class="btn quiet block" href="signup.html?plan=private"><span lang="it">Prenota una lezione privata · €22</span><span lang="en">Book a private lesson · €22</span></a>
+      </section>
+      <section>
+        <h2><span lang="it">Il tuo accesso</span><span lang="en">Your access</span></h2>
+        <div class="kv"><span><span lang="it">Corso</span><span lang="en">Course</span></span><span><span lang="it">Inglese per la corsa</span><span lang="en">English for the ride</span></span></div>
+        <div class="kv"><span><span lang="it">Valido fino al</span><span lang="en">Access until</span></span><span><span lang="it">21 giugno 2027</span><span lang="en">21 June 2027</span></span></div>
+        <div class="kv"><span><span lang="it">Lezioni dal vivo</span><span lang="en">Live lessons</span></span><span><span lang="it">0 prenotate</span><span lang="en">0 booked</span></span></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="f"><div class="wrap"><span>© 2026 Arts Services S.r.l.</span><a href="mailto:info@artsservices.co">info@artsservices.co</a></div></footer>
+</div>
+
+<script>
+(function () {
+  var C = window.SU_COURSE, L = C.lessons;
+  var name = (window.suRead('su-name') || 'Marco');
+  document.getElementById('who').textContent = name;
+  document.querySelectorAll('.nm').forEach(function (e) { e.textContent = name; });
+  if (/new=1/.test(location.search)) {
+    document.getElementById('paid').hidden = false;
+    if (!window.suRead('su-progress')) window.suSaveProgress({ done: [], at: {} });
+  }
+
+  function bi(en, it) { return '<span lang="en">' + en + '</span><span lang="it">' + it + '</span>'; }
+
+  function render() {
+    var p = window.suProgress();
+    var done = p.done || [], at = p.at || {};
+    var ready = L.filter(function (l) { return l.ready; });
+    // next lesson: first in-progress, else first not done
+    var next = L.find(function (l) { return at[l.n] && done.indexOf(l.n) < 0; }) ||
+               L.find(function (l) { return done.indexOf(l.n) < 0; }) || L[L.length - 1];
+    var pos = at[next.n] || 0;
+    var started = pos > 0;
+    var r = document.getElementById('resume');
+    r.href = 'lesson.html?l=' + next.n + (started ? '&t=' + pos : '');
+    document.getElementById('r-label').innerHTML = started
+      ? bi('Continue where you stopped · ' + window.suTime(pos) + ' of ' + window.suTime(next.len), 'Riprendi da dove eri · ' + window.suTime(pos) + ' di ' + window.suTime(next.len))
+      : bi('Next', 'Prossima');
+    document.getElementById('r-title').innerHTML = (next.n ? bi('Lesson ' + next.n + ': ', 'Lezione ' + next.n + ': ') : '') + bi(next.en, next.it);
+    document.getElementById('r-meter').style.width = Math.round(pos / next.len * 100) + '%';
+    document.getElementById('r-go').innerHTML = started ? bi('Continue', 'Continua') : bi('Start', 'Inizia');
+
+    var nDone = done.length;
+    document.getElementById('sum').innerHTML = bi(nDone + ' of ' + L.length + ' videos done. Watch only when you are parked.',
+      nDone + ' video su ' + L.length + ' completati. Guarda solo a macchina ferma.');
+    document.getElementById('count').innerHTML = bi(nDone + ' of ' + L.length + ' done', nDone + ' su ' + L.length + ' fatti');
+
+    var chev = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+    document.getElementById('lessons').innerHTML = L.map(function (l) {
+      var st, cls = 'st';
+      if (done.indexOf(l.n) >= 0) { st = bi('Done', 'Fatta'); cls += ' done'; }
+      else if (at[l.n]) { st = bi('In progress', 'In corso'); cls += ' now'; }
+      else st = bi('Not started', 'Da fare');
+      var sub = l.n === 0 ? bi('Start here · safety phrases', 'Inizia da qui · frasi di sicurezza') : '';
+      return '<li><a href="lesson.html?l=' + l.n + '"><span class="n">' + l.n + '</span><span class="t">' + bi(l.en, l.it) +
+        (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="len">' +
+        (l.len >= 480 ? '~8 min' : window.suTime(l.len)) + '</span><span class="' + cls + '">' + st + '</span>' + chev + '</a></li>';
+    }).join('');
+  }
+  render();
+  document.getElementById('reset').addEventListener('click', function () {
+    try { localStorage.removeItem('su-progress'); } catch (e) {}
+    render();
+  });
+})();
+</script>
+</body>
+</html>

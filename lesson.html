@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lesson: Speak Up at Work (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/site.js"></script>
+<script src="assets/lessons.js"></script>
+</head>
+<body>
+<input type="radio" name="lang" id="lang-it" class="lang-radio">
+<input type="radio" name="lang" id="lang-en" class="lang-radio" checked>
+<div class="su">
+
+<p class="notice"><span lang="it">Anteprima: il video è simulato con il testo dello script. Il video vero sarà Tarek che recita le scene.</span><span lang="en">Preview: the video is simulated from the script text. The real one will be Tarek acting out the scenes.</span></p>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Arts Services</a>
+    <nav aria-label="Account">
+      <a href="app.html"><span lang="it">Il mio corso</span><span lang="en">My course</span></a>
+      <a href="app.html#live"><span lang="it">Lezioni dal vivo</span><span lang="en">Live lessons</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Lingua / Language"><label for="lang-it">IT</label><label for="lang-en">EN</label></div>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<footer class="f"><div class="wrap"><span>© 2026 Arts Services S.r.l.</span><a href="mailto:info@artsservices.co">info@artsservices.co</a></div></footer>
+</div>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var n = Math.max(0, Math.min(10, parseInt(q.get('l') || '1', 10) || 0));
+  var L = window.SU_COURSE.lessons[n];
+  var D = window.SU_LESSONS[n];
+  var main = document.getElementById('main');
+  function bi(en, it) { return '<span lang="en">' + en + '</span><span lang="it">' + it + '</span>'; }
+  var name = n ? bi('Lesson ' + n + ': ', 'Lezione ' + n + ': ') + bi(L.en, L.it) : bi(L.en, L.it);
+  document.title = (n ? 'Lesson ' + n + ': ' : '') + L.en + ' · Speak Up at Work (preview)';
+
+  // Lessons without a script yet: say so, point to one that works.
+  if (!D) {
+    main.className = 'wrap page';
+    main.innerHTML = '<p class="small" style="margin:0 0 8px"><a class="link" href="app.html">' + bi('My course', 'Il mio corso') + '</a></p>' +
+      '<div class="empty"><h2>' + name + '</h2><p>' + bi('This lesson is still being written, so the preview has no video for it yet. In the real course it opens just like lesson 1.',
+      "Questa lezione è ancora in scrittura, quindi l'anteprima non ha ancora il video. Nel corso vero si apre come la lezione 1.") +
+      '</p><a class="btn primary" href="lesson.html?l=1">' + bi('Open lesson 1', 'Apri la lezione 1') + '</a> <a class="btn quiet" href="app.html">' + bi('Back to my course', 'Torna al mio corso') + '</a></div>';
+    return;
+  }
+
+  main.className = 'wrap player';
+  main.innerHTML =
+    '<div class="vcol">' +
+      '<div class="video" id="video" role="button" tabindex="0" aria-label="Play / pause">' +
+        '<span class="role" id="role" hidden></span>' +
+        '<p class="park">' + bi('Watch only when you are parked. You speak out loud in the pauses: no need to open any app.', 'Guarda solo a macchina ferma. Parli ad alta voce nelle pause: non serve aprire nessuna app.') + '</p>' +
+        '<div class="big" id="big" aria-live="off"></div>' +
+        '<div class="sub" id="sub"></div>' +
+        '<button class="playbig" id="playbig" aria-label="Play"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1A1233"/></svg></button>' +
+      '</div>' +
+      '<div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="' + L.len + '"><span class="track"></span><span class="fill" id="fill"></span></div>' +
+      '<div class="controls">' +
+        '<button id="play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path id="playicon" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>' +
+        '<button id="back5" aria-label="Back 5 seconds">−5s</button>' +
+        '<button id="speed" aria-pressed="false" title="Slower">0.75×</button>' +
+        '<button id="subs" aria-pressed="true">' + bi('Subtitles', 'Sottotitoli') + '</button>' +
+        '<span class="time" id="time"></span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="info">' +
+      '<p class="crumb"><a href="app.html">' + bi('My course', 'Il mio corso') + '</a> / ' + bi('English for the ride', 'Inglese per la corsa') + '</p>' +
+      '<h1>' + name + '</h1>' +
+      '<p class="lead">' + bi('About ' + Math.round(L.len / 60) + ' min. Tap a part to jump to it.', 'Circa ' + Math.round(L.len / 60) + ' min. Tocca una parte per andarci.') + '</p>' +
+      '<ol class="parts" id="parts"></ol>' +
+      '<div class="tabs" role="tablist">' +
+        '<button role="tab" id="t-phr" aria-selected="true" aria-controls="p-phr">' + bi('Phrases', 'Frasi') + '</button>' +
+        '<button role="tab" id="t-prac" aria-selected="false" aria-controls="p-prac">' + bi('Your turn', 'Tocca a te') + '</button>' +
+      '</div>' +
+      '<div role="tabpanel" id="p-phr" aria-labelledby="t-phr"></div>' +
+      '<div role="tabpanel" id="p-prac" aria-labelledby="t-prac" hidden></div>' +
+    '</div>';
+
+  /* ---- phrases tab ---- */
+  var canSpeak = 'speechSynthesis' in window;
+  function sayBtn(text) {
+    return canSpeak ? '<button type="button" data-say="' + text.replace(/"/g, '&quot;') + '">' + bi('Listen', 'Ascolta') + '</button>' : '<span></span>';
+  }
+  var ph = '<ul class="phr">' + D.phrases.map(function (p) {
+    return '<li><div><b>' + p.en + '</b><span>' + p.it + '</span></div>' + sayBtn(p.say || p.en) + '</li>';
+  }).join('') + '</ul>';
+  var tips = [];
+  if (D.pattern) tips.push('<div class="tip"><h3>' + bi('Pattern', 'Schema') + '</h3><p><b style="font-family:Fraunces,Georgia,serif;font-weight:400;font-size:19px">' + D.pattern.frame + '</b><small>' + D.pattern.swaps.join(' · ') + '</small></p></div>');
+  if (D.sound) tips.push('<div class="tip"><h3>' + bi('Sound tip', 'Pronuncia') + '</h3><p>' + bi(D.sound.en, D.sound.it) + '</p></div>');
+  if (D.polite) tips.push('<div class="tip"><h3>' + bi('Polite tip', 'Tocco gentile') + '</h3><p>' + bi(D.polite.en, D.polite.it) + '</p></div>');
+  document.getElementById('p-phr').innerHTML = ph + (tips.length ? '<div class="tips">' + tips.join('') + '</div>' : '') +
+    (canSpeak ? '<p class="small">' + bi('"Listen" uses your phone\'s built-in voice in this preview.', '"Ascolta" usa la voce del telefono in questa anteprima.') + '</p>' : '');
+
+  /* ---- your turn tab ---- */
+  var prog = window.suProgress();
+  prog.done = prog.done || []; prog.at = prog.at || {}; prog.check = prog.check || {};
+  var checked = prog.check[n] || [];
+  document.getElementById('p-prac').innerHTML =
+    '<div class="card"><h3>' + bi('Record these lines', 'Registra queste frasi') + '</h3>' +
+      '<p>' + bi('After the video, open your phone\'s voice recorder, play the driver and say:', 'Dopo il video, apri il registratore vocale del telefono, fai l\'autista e dì:') + '</p>' +
+      '<ol>' + D.card.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ol></div>' +
+    '<div class="card selfcheck"><h3>' + bi('Listen back and check', 'Riascoltati e controlla') + '</h3>' +
+      D.check.map(function (c, i) {
+        return '<label><input type="checkbox" data-i="' + i + '"' + (checked.indexOf(i) >= 0 ? ' checked' : '') + '> ' + bi(c.en, c.it) + '</label>';
+      }).join('') + '</div>' +
+    '<div class="card"><h3>' + bi('Want a teacher to listen?', "Vuoi che ti ascolti un insegnante?") + '</h3>' +
+      '<p>' + bi('Bring your recording to a private lesson, or practise with other drivers in a live group class.', 'Porta la registrazione a una lezione privata, o esercitati con altri autisti in una lezione di gruppo dal vivo.') + '</p>' +
+      '<a class="btn quiet" href="signup.html?plan=private">' + bi('Private lesson · €22', 'Lezione privata · €22') + '</a> <a class="btn quiet" href="app.html#live">' + bi('Group classes', 'Lezioni di gruppo') + '</a></div>' +
+    '<div class="donebar" id="donebar"></div>';
+
+  function renderDone() {
+    var isDone = prog.done.indexOf(n) >= 0;
+    var next = window.SU_COURSE.lessons[n + 1];
+    document.getElementById('donebar').innerHTML = (isDone
+      ? '<span class="ok">✓ ' + bi('Lesson done', 'Lezione fatta') + '</span>'
+      : '<button class="btn dark" id="markdone">' + bi('Mark lesson as done', 'Segna come fatta') + '</button>') +
+      (next ? '<a class="btn primary" href="lesson.html?l=' + next.n + '">' + bi('Next: ' + next.en, 'Prossima: ' + next.it) + '</a>' : '');
+    var b = document.getElementById('markdone');
+    if (b) b.addEventListener('click', function () { markDone(); });
+  }
+  function markDone() {
+    if (prog.done.indexOf(n) < 0) prog.done.push(n);
+    delete prog.at[n];
+    window.suSaveProgress(prog);
+    renderDone();
+  }
+  renderDone();
+  document.querySelectorAll('.selfcheck input').forEach(function (box) {
+    box.addEventListener('change', function () {
+      prog.check[n] = [].map.call(document.querySelectorAll('.selfcheck input:checked'), function (x) { return +x.dataset.i; });
+      window.suSaveProgress(prog);
+    });
+  });
+  document.querySelectorAll('[data-say]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(b.dataset.say);
+      u.lang = 'en-GB'; u.rate = 0.85;
+      speechSynthesis.speak(u);
+    });
+  });
+
+  /* tabs */
+  var tabs = [['t-phr', 'p-phr'], ['t-prac', 'p-prac']];
+  tabs.forEach(function (pair, i) {
+    document.getElementById(pair[0]).addEventListener('click', function () { selectTab(i); });
+    document.getElementById(pair[0]).addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var j = (i + 1) % 2; selectTab(j); document.getElementById(tabs[j][0]).focus(); }
+    });
+  });
+  function selectTab(i) {
+    tabs.forEach(function (pair, j) {
+      document.getElementById(pair[0]).setAttribute('aria-selected', i === j ? 'true' : 'false');
+      document.getElementById(pair[0]).tabIndex = i === j ? 0 : -1;
+      document.getElementById(pair[1]).hidden = i !== j;
+    });
+  }
+
+  /* ---- simulated video ---- */
+  var t = Math.min(+q.get('t') || prog.at[n] || 0, L.len - 1), playing = false, rate = 1, subsOn = true, timer = null, lastSave = 0;
+  var video = document.getElementById('video'), big = document.getElementById('big'), sub = document.getElementById('sub'), role = document.getElementById('role');
+  var partsEl = document.getElementById('parts');
+  partsEl.innerHTML = D.parts.map(function (p, i) {
+    return '<li><button data-t="' + p.t + '" data-i="' + i + '"><span class="ts">' + window.suTime(p.t) + '</span><span>' + bi(p.en, p.it) + '</span></button></li>';
+  }).join('');
+  var scrub = document.getElementById('scrub');
+  D.parts.forEach(function (p) { if (p.t) { var s = document.createElement('span'); s.className = 'tick'; s.style.left = (p.t / L.len * 100) + '%'; scrub.appendChild(s); } });
+
+  function cueAt(x) { var c = D.cues[0]; D.cues.forEach(function (k) { if (k.t <= x) c = k; }); return c; }
+  var shown = null;
+  function draw() {
+    var c = cueAt(t);
+    if (c !== shown) {
+      shown = c;
+      role.hidden = !c.role;
+      role.className = 'role' + (c.role === 'p' ? ' p' : '');
+      role.innerHTML = c.role === 'p' ? bi('Passenger', 'Passeggero') : bi('Driver', 'Autista');
+      big.innerHTML = c.big + (c.cue ? '<span class="cue">' + c.cue + '</span>' : '') + (c.count ? '<span class="count"><i id="cnt"></i></span>' : '');
+      sub.textContent = subsOn && c.sub ? c.sub : '';
+    }
+    if (c.count) { var i = document.getElementById('cnt'); if (i) i.style.transform = 'scaleX(' + Math.max(0, 1 - (t - c.t) / 5) + ')'; }
+    document.getElementById('fill').style.width = (t / L.len * 100) + '%';
+    scrub.setAttribute('aria-valuenow', Math.round(t));
+    scrub.setAttribute('aria-valuetext', window.suTime(t));
+    document.getElementById('time').textContent = window.suTime(t) + ' / ' + window.suTime(L.len);
+    var cur = 0; D.parts.forEach(function (p, i) { if (p.t <= t) cur = i; });
+    partsEl.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-current', +b.dataset.i === cur ? 'true' : 'false'); });
+  }
+  function save() { if (prog.done.indexOf(n) < 0) { prog.at[n] = Math.round(t); window.suSaveProgress(prog); } }
+  function setPlaying(on) {
+    playing = on;
+    video.classList.toggle('playing', on);
+    document.getElementById('playicon').setAttribute('d', on ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M8 5v14l11-7z');
+    document.getElementById('play').setAttribute('aria-label', on ? 'Pause' : 'Play');
+    clearInterval(timer);
+    if (on) timer = setInterval(function () {
+      t += 0.1 * rate;
+      if (t >= L.len) { t = L.len; draw(); setPlaying(false); markDone(); selectTab(1); return; }
+      draw();
+      if (t - lastSave > 3) { lastSave = t; save(); }
+    }, 100);
+    else save();
+  }
+  function seek(x) { t = Math.max(0, Math.min(L.len - 0.1, x)); shown = null; draw(); save(); }
+
+  video.addEventListener('click', function () { setPlaying(!playing); });
+  video.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setPlaying(!playing); } });
+  document.getElementById('playbig').addEventListener('click', function (e) { e.stopPropagation(); setPlaying(true); });
+  document.getElementById('play').addEventListener('click', function () { setPlaying(!playing); });
+  document.getElementById('back5').addEventListener('click', function () { seek(t - 5); });
+  document.getElementById('speed').addEventListener('click', function () {
+    rate = rate === 1 ? 0.75 : 1; this.setAttribute('aria-pressed', rate !== 1 ? 'true' : 'false');
+  });
+  document.getElementById('subs').addEventListener('click', function () {
+    subsOn = !subsOn; this.setAttribute('aria-pressed', subsOn ? 'true' : 'false'); shown = null; draw();
+  });
+  scrub.addEventListener('click', function (e) { var r = scrub.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * L.len); });
+  scrub.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); seek(t - 5); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); seek(t + 5); }
+  });
+  partsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    seek(+b.dataset.t); setPlaying(true);
+    if (window.innerWidth < 980) video.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  window.addEventListener('pagehide', save);
+  draw();
+})();
+</script>
+</body>
+</html>
