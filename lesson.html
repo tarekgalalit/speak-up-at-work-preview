@@ -192,7 +192,7 @@
       shown = c;
       role.hidden = !c.role;
       role.className = 'role' + (c.role === 'p' ? ' p' : '');
-      role.innerHTML = c.role === 'p' ? bi('Passenger', 'Passeggero') : bi('Driver', 'Autista');
+      role.textContent = c.role === 'p' ? 'PASSENGER' : 'DRIVER';
       big.innerHTML = c.big + (c.cue ? '<span class="cue">' + c.cue + '</span>' : '') + (c.count ? '<span class="count"><i id="cnt"></i></span>' : '');
       sub.textContent = subsOn && c.sub ? c.sub : '';
     }
